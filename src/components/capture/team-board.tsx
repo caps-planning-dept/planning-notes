@@ -23,7 +23,7 @@ export function TeamBoard({ title, days, ref }: TeamBoardProps) {
           const rowCount = Math.max(...day.teams.map((team) => team.members.length), 0);
           return (
             <section key={day.date} className="flex flex-col gap-2">
-              <h4 className="text-lg font-bold tabular-nums">{day.label}</h4>
+              {day.label && <h4 className="text-lg font-bold tabular-nums">{day.label}</h4>}
               <table className="border-separate border-spacing-x-1.5 border-spacing-y-0 text-[15px]">
                 <thead>
                   <tr>

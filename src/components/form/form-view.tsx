@@ -4,10 +4,12 @@ import { useState } from "react";
 import { useForm } from "@/hooks/use-form";
 import { cn } from "@/lib/utils";
 import { FormSettingsPanel } from "./form-settings-panel";
+import { FormTeamsPanel } from "./form-teams-panel";
 import { ResponsesPanel } from "./responses-panel";
 
 const PANELS = [
   { id: "responses", label: "응답" },
+  { id: "teams", label: "조 편성" },
   { id: "settings", label: "폼 설정" },
 ] as const;
 
@@ -42,6 +44,7 @@ export function FormView({ tabId, title, isAdmin }: FormViewProps) {
         </p>
       )}
       {panel === "responses" && <ResponsesPanel form={form} title={title} />}
+      {panel === "teams" && <FormTeamsPanel form={form} title={title} />}
       {panel === "settings" && <FormSettingsPanel form={form} title={title} />}
     </section>
   );

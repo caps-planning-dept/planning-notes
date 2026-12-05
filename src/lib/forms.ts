@@ -24,6 +24,8 @@ export type FormSettings = {
   capacity: number | null;
   notice: string;
   questions: FormQuestion[];
+  /** 조 편성 분류 기준(질문 id). null이면 아직 조 편성을 시작하지 않았다. */
+  teamCriteria: string[] | null;
 };
 
 export type FormResponse = { id: string; answers: FormAnswers; createdAt: string };
